@@ -1,1 +1,1 @@
-https://humayunmirza022-droid.github.io/humayuncreative/portfolio.html
+https://humayuncreatives.github.io/Portfolio/portfolio.html
