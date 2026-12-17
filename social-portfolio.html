@@ -407,6 +407,10 @@ nav#siteNav a{margin-left:0;padding:.7rem .9rem;width:100%;border-radius:8px}
   for(var i=mixed.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=mixed[i]; mixed[i]=mixed[j]; mixed[j]=t; }
   var at=Math.floor(mixed.length/2);
   var final=mixed.slice(0,at).concat(block, mixed.slice(at));
+  /* Pin the Sara International Travel banner to the top of the grid. */
+  var pinned=final.filter(function(i){ return i.c==='SARA' && i.f==='SIT_SM_POST_5'; });
+  var rest=final.filter(function(i){ return !(i.c==='SARA' && i.f==='SIT_SM_POST_5'); });
+  final=pinned.concat(rest);
   final.forEach(function(item){ grid.appendChild(makeCard(item.c,item.f)); });
 })();
 </script>
