@@ -265,8 +265,8 @@
 <div class="gate-wrap">
   <div class="gate-hero">
     <div class="test-badge">Test Version</div>
-    <h1>Welcome to <span>My Creative Space</span></h1>
-    <p>Just enter your name and come in.</p>
+    <h1>Welcome to <span>My Portfolio</span></h1>
+    <p>Just click the button to open my portfolio.</p>
   </div>
 
   <div class="gate-card">
@@ -275,20 +275,9 @@
     <div class="gate-sub">Creative Designer</div>
     <div class="gate-divider"></div>
 
-    <label class="gate-label" for="visitor-name">Your Name</label>
-    <input
-      class="gate-input"
-      id="visitor-name"
-      type="text"
-      placeholder="Enter your name to continue..."
-      autocomplete="off"
-      spellcheck="false"
-      maxlength="80"
-    />
-    <div class="gate-error" id="name-error">Please enter your name to continue.</div>
 
     <button class="gate-btn" id="enter-btn" onclick="handleEnter()">
-      Open Portfolio
+      Open to See
       <div class="btn-spinner"></div>
     </button>
 
@@ -302,30 +291,9 @@
   /* ── EmailJS init ── */
   emailjs.init('1WnG5ED7oOvA1hb1w');
 
-  /* ── Enter on keydown ── */
-  document.getElementById('visitor-name').addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') handleEnter();
-  });
-
-  /* ── Clear error state on typing ── */
-  document.getElementById('visitor-name').addEventListener('input', function() {
-    this.classList.remove('error');
-    document.getElementById('name-error').classList.remove('show');
-  });
-
   function handleEnter() {
-    const input   = document.getElementById('visitor-name');
-    const errMsg  = document.getElementById('name-error');
     const btn     = document.getElementById('enter-btn');
-    const name    = input.value.trim();
-
-    /* Validate */
-    if (!name) {
-      input.classList.add('error');
-      errMsg.classList.add('show');
-      input.focus();
-      return;
-    }
+    const name    = 'Website visitor';
 
     /* UI: loading state */
     btn.disabled = true;
@@ -336,11 +304,13 @@
     const visitTime = now.toLocaleString('en-PK', { timeZone: 'Asia/Karachi', dateStyle: 'full', timeStyle: 'short' });
 
     /* Send email — fire and forget, visitor never sees result */
-    emailjs.send('service_zjmwh2n', 'template_vq1i8bl', {
-      visitor_name : name,
-      visit_time   : visitTime,
-      page_url     : window.location.href
-    }).catch(() => { /* silent fail — never block user */ });
+    try {
+      emailjs.send('service_zjmwh2n', 'template_vq1i8bl', {
+        visitor_name : name,
+        visit_time   : visitTime,
+        page_url     : window.location.href
+      }).catch(() => { /* silent fail — never block user */ });
+    } catch (e) { /* email script unavailable — still open the portfolio */ }
 
     /* Small delay so send can fire, then redirect regardless */
     setTimeout(function() {
