@@ -47,8 +47,12 @@ nav a:hover{color:var(--primary);background:rgba(243,156,18,.08)}
 .page-hero h1{font-size:clamp(2.2rem,6vw,3.5rem);margin:0 0 .5rem;line-height:1.15}
 .page-hero p{color:var(--text-muted);max-width:620px;margin:0 auto}
 .portfolio-section{padding:2.5rem 5% 5rem}
-.portfolio-tabs{display:flex;justify-content:center;gap:.75rem;margin:2rem 0 3rem;flex-wrap:wrap}
-.tab-btn{padding:10px 22px;border-radius:30px;border:2px solid #333;background:transparent;color:var(--text-muted);font-size:.85rem;font-weight:600;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:all .3s;white-space:nowrap}
+.tabs-slider{display:flex;align-items:center;gap:.6rem;max-width:1100px;margin:2rem auto 3rem;padding:0 .5rem}
+.portfolio-tabs{flex:1;min-width:0;display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:.4rem .2rem;margin:0}
+.portfolio-tabs::-webkit-scrollbar{display:none}
+.ts-arr{flex:0 0 42px;height:42px;border-radius:50%;border:2px solid #333;background:var(--card-bg);color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer;transition:border-color .3s}
+.ts-arr:hover{border-color:var(--primary)}
+.tab-btn{flex:0 0 auto;scroll-snap-align:start;padding:14px 26px;border-radius:16px;border:2px solid #333;background:transparent;color:var(--text-muted);font-size:1.1rem;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;transition:all .3s}
 .tab-btn:hover,.tab-btn.active{background:linear-gradient(45deg,var(--primary),var(--secondary));color:#fff;border-color:transparent}
 .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem;max-width:1400px;margin:0 auto}
 .portfolio-card{background:var(--card-bg);border-radius:15px;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s;border-bottom:3px solid transparent}
@@ -341,6 +345,15 @@ nav#siteNav a{margin-left:0;padding:.7rem .9rem;width:100%;border-radius:8px}
       .nav-caret { display: none; }
       nav#siteNav a { margin-left: 0; padding: 0.7rem 0.9rem; width: 100%; border-radius: 8px; }
     }
+
+.sec-block{max-width:1200px;margin:0 auto;padding:3rem 1.25rem 1rem}
+.sec-h{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin:0 0 2rem;background:linear-gradient(45deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.plain-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+.plain-grid .pg-item{position:relative;border-radius:14px;overflow:hidden;background:var(--card-bg);border:1px solid #2a2a2a;cursor:pointer;transition:transform .3s,border-color .3s}
+.plain-grid .pg-item:hover{transform:translateY(-4px);border-color:var(--primary)}
+.plain-grid .pg-item img{display:block;width:100%;height:auto}
+.plain-grid .pg-label{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radius:30px;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+@media (max-width:600px){ .tabs-slider{gap:.4rem} .ts-arr{flex-basis:34px;height:34px;font-size:1.2rem} .tab-btn{padding:11px 18px;font-size:.95rem} .plain-grid{grid-template-columns:1fr 1fr;gap:.8rem} }
 </style>
 </head>
 <body>
@@ -374,9 +387,22 @@ nav#siteNav a{margin-left:0;padding:.7rem .9rem;width:100%;border-radius:8px}
 </section>
 
 <section class="portfolio-section">
-  <div class="portfolio-tabs" id="pgTabs"></div>
+  <div class="tabs-slider"><button class="ts-arr" type="button" data-dir="-1" aria-label="Previous">&#8249;</button><div class="portfolio-tabs" id="pgTabs"></div><button class="ts-arr" type="button" data-dir="1" aria-label="Next">&#8250;</button></div>
   <div class="portfolio-grid" id="pgGrid"></div>
   <div class="portfolio-view-all"><a href="portfolio.html" class="btn va-btn back"><span class="va-text">Back to Home</span><span class="va-arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></div>
+</section>
+
+<section class="sec-block" id="emailBanners">
+  <h2 class="sec-h">Email Banners</h2>
+  <div class="plain-grid" id="ebGrid"></div>
+</section>
+<section class="sec-block" id="blogCovers">
+  <h2 class="sec-h">Blog Covers</h2>
+  <div class="plain-grid" id="bcGrid"></div>
+</section>
+<section class="sec-block" id="carousels">
+  <h2 class="sec-h">Carousels</h2>
+  <div class="plain-grid" id="crGrid"></div>
 </section>
 <script>
 (function(){
@@ -640,6 +666,34 @@ document.addEventListener('keydown',function(e){
     document.documentElement.classList.remove('js');
     console.error(err);
   }
+})();
+</script>
+<script>
+(function(){
+  function item(grid, src, label, open){
+    var d=document.createElement('div'); d.className='pg-item';
+    d.innerHTML='<img src="'+src+'" alt="" loading="lazy" decoding="async" />'+(label?'<span class="pg-label">'+label+'</span>':'');
+    d.onclick=function(){ openLightbox(open, ''); };
+    grid.appendChild(d);
+  }
+  var eb=document.getElementById('ebGrid'), bc=document.getElementById('bcGrid'), cr=document.getElementById('crGrid');
+  for(var i=1;i<=12;i++){ var f='Email Banners/EB'+i+'_image1.webp'; item(eb, f, '', [f]); }
+  for(var j=1;j<=11;j++){ var g='Blog Covers/BC'+j+'_image1.webp'; item(bc, g, '', [g]); }
+  var carousels=[
+    {thumb:'Carousel/CRT1.webp', slides:[1,2,3,4].map(function(n){return 'Carousel/CR1_image'+n;})},
+    {thumb:'Carousel/CRT2.webp', slides:[1,2,3,4,5].map(function(n){return 'Carousel/CR2_image'+n;})},
+    {thumb:'Carousel/CRT3.jpg',  slides:[1,2,3,4,5,6,7,8].map(function(n){return 'Carousel/CR3_image'+n;})},
+    {thumb:'Carousel/CRT4.jpg',  slides:[1,2,3].map(function(n){return 'Carousel/CR4_image'+n;})},
+    {thumb:'Carousel/CRT5.png',  slides:[1,2,3,4,5].map(function(n){return 'Carousel/CR5_image'+n;})}
+  ];
+  carousels.forEach(function(c,k){ item(cr, c.thumb, 'Carousel '+(k+1), c.slides); });
+
+  /* Slider arrows for the client tabs */
+  document.querySelectorAll('.ts-arr').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t=document.getElementById('pgTabs'); t.scrollBy({left:parseInt(b.dataset.dir,10)*240, behavior:'smooth'});
+    });
+  });
 })();
 </script>
 </body>
