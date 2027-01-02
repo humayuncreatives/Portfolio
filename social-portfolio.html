@@ -354,6 +354,8 @@ nav#siteNav a{margin-left:0;padding:.7rem .9rem;width:100%;border-radius:8px}
 .plain-grid .pg-item img{display:block;width:100%;height:auto}
 .plain-grid .pg-label{position:absolute;left:10px;bottom:10px;padding:5px 12px;border-radius:30px;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 @media (max-width:600px){ .tabs-slider{gap:.4rem} .ts-arr{flex-basis:34px;height:34px;font-size:1.2rem} .tab-btn{padding:11px 18px;font-size:.95rem} .plain-grid{grid-template-columns:1fr 1fr;gap:.8rem} }
+.cr-grid{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;column-width:auto}
+.cr-grid .portfolio-card{margin:0}
 </style>
 </head>
 <body>
@@ -386,6 +388,62 @@ nav#siteNav a{margin-left:0;padding:.7rem .9rem;width:100%;border-radius:8px}
   <p>Scroll-stopping posts, carousels, and digital content</p>
 </section>
 
+<section class="sec-block" id="carousels">
+  <h2 class="sec-h">Carousels</h2>
+  <div class="portfolio-grid cr-grid">
+<div class="portfolio-card" onclick="openLightbox(['Carousel/CR1_image2','Carousel/CR1_image3','Carousel/CR1_image4','Carousel/CR1_image1'], '3 Reasons to Visit Jerusalem 2026')">
+        <div class="portfolio-thumb">
+          <img src="Carousel/CRT1.webp" data-base="Carousel/CRT1" onerror="tryImgExt(this)" alt="Carousel 1" />
+          <span class="portfolio-badge">Carousel</span>
+          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+        </div>
+        <div class="portfolio-info"><h4>Jerusalem Trip 2026</h4><p>4-Slide Islamic Carousel</p></div>
+      </div>
+
+      <div class="portfolio-card" onclick="openLightbox(['Carousel/CR2_image1','Carousel/CR2_image2','Carousel/CR2_image3','Carousel/CR2_image4','Carousel/CR2_image5'], 'Hajj Day by Day')">
+        <div class="portfolio-thumb">
+          <img src="Carousel/CRT2.webp" data-base="Carousel/CRT2" onerror="tryImgExt(this)" alt="Carousel 2" />
+          <span class="portfolio-badge">Carousel</span>
+          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+        </div>
+        <div class="portfolio-info"><h4>Hajj Day by Day</h4><p>5-Slide Travel Gate USA Carousel</p></div>
+      </div>
+
+      <div class="portfolio-card" onclick="openLightbox(['Carousel/CR3_image1','Carousel/CR3_image2','Carousel/CR3_image3','Carousel/CR3_image4','Carousel/CR3_image5','Carousel/CR3_image6','Carousel/CR3_image7','Carousel/CR3_image8'], 'Winter Umrah 2026')">
+        <div class="portfolio-thumb">
+          <img src="Carousel/CRT3.jpg" data-base="Carousel/CRT3" onerror="tryImgExt(this)" alt="Carousel 3" />
+          <span class="portfolio-badge">Carousel</span>
+          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+        </div>
+        <div class="portfolio-info"><h4>Winter Umrah 2026</h4><p>8-Slide Sara International Travel Carousel</p></div>
+      </div>
+
+      <div class="portfolio-card" onclick="openLightbox(['Carousel/CR4_image1','Carousel/CR4_image2','Carousel/CR4_image3'], 'Nusuk Hajj 2027 Guide')">
+        <div class="portfolio-thumb">
+          <img src="Carousel/CRT4.jpg" data-base="Carousel/CRT4" onerror="tryImgExt(this)" alt="Carousel 4" />
+          <span class="portfolio-badge">Carousel</span>
+          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+        </div>
+        <div class="portfolio-info"><h4>Nusuk Hajj 2027 Guide</h4><p>3-Slide Registration Carousel</p></div>
+      </div>
+
+      <div class="portfolio-card" onclick="openLightbox(['Carousel/CR5_image1','Carousel/CR5_image2','Carousel/CR5_image3','Carousel/CR5_image4','Carousel/CR5_image5'], 'Hajj Packages 2027')">
+        <div class="portfolio-thumb">
+          <img src="Carousel/CRT5.png" data-base="Carousel/CRT5" onerror="tryImgExt(this)" alt="Carousel 5" />
+          <span class="portfolio-badge">Carousel</span>
+          <div class="thumb-overlay"><div class="thumb-overlay-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+        </div>
+        <div class="portfolio-info"><h4>Hajj Packages 2027</h4><p>5-Slide Travel Gate USA Carousel</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="portfolio-section">
+  <div class="tabs-slider"><button class="ts-arr" type="button" data-dir="-1" aria-label="Previous">&#8249;</button><div class="portfolio-tabs" id="pgTabs"></div><button class="ts-arr" type="button" data-dir="1" aria-label="Next">&#8250;</button></div>
+  <div class="portfolio-grid" id="pgGrid"></div>
+  <div class="portfolio-view-all"><a href="portfolio.html" class="btn va-btn back"><span class="va-text">Back to Home</span><span class="va-arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></div>
+</section>
 <section class="sec-block" id="emailBanners">
   <h2 class="sec-h">Email Banners</h2>
   <div class="plain-grid" id="ebGrid"></div>
@@ -393,15 +451,6 @@ nav#siteNav a{margin-left:0;padding:.7rem .9rem;width:100%;border-radius:8px}
 <section class="sec-block" id="blogCovers">
   <h2 class="sec-h">Blog Covers</h2>
   <div class="plain-grid" id="bcGrid"></div>
-</section>
-<section class="sec-block" id="carousels">
-  <h2 class="sec-h">Carousels</h2>
-  <div class="plain-grid" id="crGrid"></div>
-</section>
-<section class="portfolio-section">
-  <div class="tabs-slider"><button class="ts-arr" type="button" data-dir="-1" aria-label="Previous">&#8249;</button><div class="portfolio-tabs" id="pgTabs"></div><button class="ts-arr" type="button" data-dir="1" aria-label="Next">&#8250;</button></div>
-  <div class="portfolio-grid" id="pgGrid"></div>
-  <div class="portfolio-view-all"><a href="portfolio.html" class="btn va-btn back"><span class="va-text">Back to Home</span><span class="va-arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></div>
 </section>
 
 <script>
@@ -679,14 +728,6 @@ document.addEventListener('keydown',function(e){
   var eb=document.getElementById('ebGrid'), bc=document.getElementById('bcGrid'), cr=document.getElementById('crGrid');
   for(var i=1;i<=12;i++){ var f='Email Banners/EB'+i+'_image1.webp'; item(eb, f, '', [f]); }
   for(var j=1;j<=11;j++){ var g='Blog Covers/BC'+j+'_image1.webp'; item(bc, g, '', [g]); }
-  var carousels=[
-    {thumb:'Carousel/CRT1.webp', slides:[1,2,3,4].map(function(n){return 'Carousel/CR1_image'+n;})},
-    {thumb:'Carousel/CRT2.webp', slides:[1,2,3,4,5].map(function(n){return 'Carousel/CR2_image'+n;})},
-    {thumb:'Carousel/CRT3.jpg',  slides:[1,2,3,4,5,6,7,8].map(function(n){return 'Carousel/CR3_image'+n;})},
-    {thumb:'Carousel/CRT4.jpg',  slides:[1,2,3].map(function(n){return 'Carousel/CR4_image'+n;})},
-    {thumb:'Carousel/CRT5.png',  slides:[1,2,3,4,5].map(function(n){return 'Carousel/CR5_image'+n;})}
-  ];
-  carousels.forEach(function(c,k){ item(cr, c.thumb, 'Carousel '+(k+1), c.slides); });
 
   /* Slider arrows for the client tabs */
   document.querySelectorAll('.ts-arr').forEach(function(b){
